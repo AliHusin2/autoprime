@@ -112,7 +112,7 @@
 
         {{-- Right: CTA / Inquiry --}}
         <div>
-            <div style="background:#fff;border-radius:24px;padding:36px;box-shadow:0 4px 40px rgba(0,0,0,0.06);" class="ap-reveal">
+            <div id="inquiry-form" style="background:#fff;border-radius:24px;padding:36px;box-shadow:0 4px 40px rgba(0,0,0,0.06);" class="ap-reveal">
                 @if($car->status === 'sold')
                     <div style="text-align:center;padding:40px 0;">
                         <div style="width:60px;height:60px;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
@@ -135,12 +135,17 @@
                     @endif
 
                     @guest
-                        <div style="background:#f5f5f7;border-radius:16px;padding:20px;text-align:center;margin-bottom:20px;">
-                            <p style="font-size:14px;color:#6e6e73;margin:0 0 14px;">Masuk untuk mengajukan inquiry</p>
-                            <a href="{{ route('login') }}" class="ap-btn ap-btn-dark" style="width:100%;justify-content:center;">Masuk</a>
+                        <div style="background:#f5f5f7;border-radius:16px;padding:24px;text-align:center;">
+                            <p style="font-size:14px;color:#6e6e73;margin:0 0 16px;line-height:1.6;">
+                                Silakan masuk atau daftar akun terlebih dahulu untuk mengajukan test drive.
+                            </p>
+                            <a href="{{ route('cars.test-drive', $car) }}" class="ap-btn ap-btn-primary" style="width:100%;justify-content:center;height:52px;font-size:16px;">
+                                Masuk / Daftar untuk Test Drive
+                            </a>
                         </div>
                     @endguest
 
+                    @auth
                     <form method="POST" action="{{ route('inquiries.store', $car) }}">
                         @csrf
                         <div style="margin-bottom:16px;">
@@ -160,6 +165,7 @@
                             Kirim Pengajuan
                         </button>
                     </form>
+                    @endauth
 
                     <p style="font-size:12px;color:#b0b0b8;text-align:center;margin:16px 0 0;">
                         Kami merespons dalam 24 jam kerja

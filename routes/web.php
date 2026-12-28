@@ -12,14 +12,26 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Public / Customer routes (wajib login - lihat middleware 'auth')
+| Public routes (tanpa login) - siapa pun boleh melihat beranda & katalog
+|--------------------------------------------------------------------------
+*/
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/katalog', [CarController::class, 'index'])->name('cars.index');
+Route::get('/katalog/{car}', [CarController::class, 'show'])->name('cars.show');
+
+/*
+|--------------------------------------------------------------------------
+| Customer routes (wajib login) - khusus pengajuan test drive / inquiry
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth')->group(function () {
-    Route::get('/', [HomeController::class, 'index'])->name('home');
+    // Tujuan tombol "Masuk untuk Test Drive" milik guest. Karena rute ini dilindungi
+    // auth, guest diarahkan ke login dulu; setelah login/register, Laravel membawanya
+    // kembali ke sini (url.intended), lalu langsung dilempar ke form di halaman mobil.
+    Route::get('/katalog/{car}/test-drive', function (\App\Models\Car $car) {
+        return redirect(route('cars.show', $car) . '#inquiry-form');
+    })->name('cars.test-drive');
 
-    Route::get('/katalog', [CarController::class, 'index'])->name('cars.index');
-    Route::get('/katalog/{car}', [CarController::class, 'show'])->name('cars.show');
     Route::post('/katalog/{car}/inquiry', [InquiryController::class, 'store'])->name('inquiries.store');
 });
 
