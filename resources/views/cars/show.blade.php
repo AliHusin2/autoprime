@@ -3,8 +3,17 @@
 
 @section('content')
 
+{{-- Di posisi atas: navbar putih dengan teks gelap. Setelah scroll, kembali ke gaya gelap bawaan (.nav-scrolled) --}}
+<style>
+    #main-nav:not(.nav-scrolled) { background: #fff; box-shadow: 0 1px 0 #e8e8ed; }
+    #main-nav:not(.nav-scrolled) .nav-logo,
+    #main-nav:not(.nav-scrolled) .nav-links a:not(.nav-badge),
+    #main-nav:not(.nav-scrolled) .nav-hamburger,
+    #main-nav:not(.nav-scrolled) .nav-links button { color: #1d1d1f !important; }
+</style>
+
 {{-- ── Back bar ── --}}
-<div style="background:#fff;border-bottom:1px solid #e8e8ed;padding:0 24px;">
+<div style="background:#fff;border-bottom:1px solid #e8e8ed;padding:60px 24px 0;">
     <div style="max-width:1120px;margin:0 auto;height:52px;display:flex;align-items:center;">
         <a href="{{ route('cars.index') }}"
            style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#6e6e73;text-decoration:none;transition:color 0.2s;"
