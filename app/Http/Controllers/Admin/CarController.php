@@ -8,6 +8,7 @@ use App\Models\Brand;
 use App\Models\Car;
 use App\Models\CarImage;
 use App\Models\Category;
+use App\Support\Thumbnail;
 use Illuminate\Support\Facades\Storage;
 
 class CarController extends Controller
@@ -15,7 +16,7 @@ class CarController extends Controller
     /** CRUD data mobil oleh Admin (FR-08) */
     public function index()
     {
-        $cars = Car::with(['brand', 'category'])->latest()->paginate(10);
+        $cars = Car::with(['brand', 'category', 'images'])->latest()->paginate(10);
 
         return view('admin.cars.index', compact('cars'));
     }
@@ -59,6 +60,7 @@ class CarController extends Controller
     {
         foreach ($car->images as $image) {
             Storage::disk('public')->delete($image->image_path);
+            Thumbnail::delete($image->image_path);
         }
 
         $car->delete();
@@ -69,6 +71,7 @@ class CarController extends Controller
     public function destroyImage(CarImage $image)
     {
         Storage::disk('public')->delete($image->image_path);
+        Thumbnail::delete($image->image_path);
         $carId = $image->car_id;
         $image->delete();
 
@@ -85,6 +88,7 @@ class CarController extends Controller
 
         foreach ($request->file('images') as $index => $file) {
             $path = $file->store('cars', 'public');
+            Thumbnail::make($path);
 
             CarImage::create([
                 'car_id' => $car->id,

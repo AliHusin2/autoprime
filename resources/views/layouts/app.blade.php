@@ -81,7 +81,6 @@
 
         /* ──────────── REVEAL HELPERS ──────────── */
         .ap-clip { overflow: hidden; }
-        .ap-reveal, .ap-item { will-change: transform, opacity; }
 
         /* ──────────── FORM INPUTS ──────────── */
         .ap-input {
@@ -305,8 +304,9 @@
     // ── SCROLL REVEALS ──
     gsap.utils.toArray('.ap-reveal').forEach(el => {
         gsap.from(el, {
-            scrollTrigger: { trigger: el, start: 'top 90%' },
-            y: 40, opacity: 0, duration: 0.9, ease: 'power3.out'
+            scrollTrigger: { trigger: el, start: 'top 95%' },
+            y: 24, opacity: 0, duration: 0.6, ease: 'power2.out',
+            clearProps: 'transform,opacity'
         });
     });
 
@@ -314,8 +314,12 @@
         const items = container.querySelectorAll('.ap-item');
         if (!items.length) return;
         gsap.from(items, {
-            scrollTrigger: { trigger: container, start: 'top 88%' },
-            y: 50, opacity: 0, duration: 0.85, ease: 'power3.out', stagger: 0.1
+            scrollTrigger: { trigger: container, start: 'top 95%' },
+            y: 30, opacity: 0, duration: 0.6, ease: 'power2.out', stagger: 0.05,
+            // matikan transisi CSS selama GSAP jalan, supaya tidak saling tabrak
+            onStart: () => items.forEach(i => i.style.transition = 'none'),
+            onComplete: () => items.forEach(i => { i.style.transition = ''; }),
+            clearProps: 'transform,opacity'
         });
     });
 
@@ -345,10 +349,12 @@
     document.querySelectorAll('.ap-counter').forEach(el => {
         const target = parseFloat(el.dataset.target);
         const suffix = el.dataset.suffix || '';
-        gsap.from({ val: 0 }, {
-            scrollTrigger: { trigger: el, start: 'top 85%' },
+        el.style.whiteSpace = 'nowrap';
+        gsap.to({ val: 0 }, {
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
             val: target, duration: 1.8, ease: 'power2.out',
-            onUpdate: function() { el.textContent = Math.floor(this.targets()[0].val).toLocaleString('id') + suffix; }
+            onUpdate: function() { el.textContent = Math.floor(this.targets()[0].val).toLocaleString('id') + suffix; },
+            onComplete: function() { el.textContent = target.toLocaleString('id') + suffix; }
         });
     });
 })();

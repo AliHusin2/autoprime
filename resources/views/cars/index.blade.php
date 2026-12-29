@@ -69,7 +69,7 @@
                     <a href="{{ route('cars.show', $car) }}" class="car-card ap-item">
                         <div class="car-card-img" style="position:relative;">
                             @if($car->primaryImage())
-                                <img src="{{ asset('storage/' . $car->primaryImage()->image_path) }}"
+                                <img src="{{ $car->primaryImage()->thumbUrl() }}"
                                      alt="{{ $car->name }}" loading="lazy">
                             @else
                                 <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#b0b0b8;">

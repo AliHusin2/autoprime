@@ -46,7 +46,8 @@ class Car extends Model
 
     public function primaryImage()
     {
-        return $this->images()->where('is_primary', true)->first() ?? $this->images()->first();
+        // pakai koleksi yang sudah di-load (eager), bukan query baru tiap kartu
+        return $this->images->firstWhere('is_primary', true) ?? $this->images->first();
     }
 
     /** Scope: filter berdasarkan request query (brand, category, harga, tahun, keyword) */

@@ -35,7 +35,7 @@
                     <td>
                         <div style="width:52px;height:40px;border-radius:8px;overflow:hidden;background:#f5f5f7;flex-shrink:0;">
                             @if($car->primaryImage())
-                                <img src="{{ asset('storage/' . $car->primaryImage()->image_path) }}"
+                                <img src="{{ $car->primaryImage()->thumbUrl() }}"
                                      alt="{{ $car->name }}"
                                      style="width:100%;height:100%;object-fit:cover;">
                             @else
