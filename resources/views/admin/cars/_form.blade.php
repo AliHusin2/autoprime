@@ -89,19 +89,23 @@
         {{-- Featured toggle --}}
         <div class="adm-card" style="padding:20px;">
             <div style="font-size:13px;font-weight:700;color:#1d1d1f;margin-bottom:14px;">Tampilan Beranda</div>
-            <label style="display:flex;align-items:center;gap:12px;cursor:pointer;">
-                <div x-data="{ on: {{ old('is_featured', $car?->is_featured ?? false) ? 'true' : 'false' }} }"
-                     @click="on = !on"
-                     style="position:relative;width:44px;height:24px;border-radius:12px;transition:background 0.2s;cursor:pointer;"
-                     :style="on ? 'background:#f59e0b' : 'background:#d2d2d7'">
-                    <input type="checkbox" name="is_featured" value="1" :checked="on" style="display:none;">
-                    <div style="position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.2);transition:left 0.2s;"
-                         :style="on ? 'left:22px' : 'left:2px'"></div>
-                </div>
-                <div>
-                    <div style="font-size:13px;font-weight:600;color:#1d1d1f;">Mobil Unggulan</div>
-                    <div style="font-size:11px;color:#6e6e73;">Tampilkan di halaman Beranda</div>
-                </div>
+            {{-- Toggle murni HTML + CSS (tanpa JavaScript), jadi tidak bergantung pada Alpine --}}
+            <style>
+                .ft-switch { display:flex; align-items:center; gap:12px; cursor:pointer; position:relative; }
+                .ft-switch input { position:absolute; opacity:0; width:44px; height:24px; margin:0; cursor:pointer; z-index:2; }
+                .ft-track { position:relative; display:block; flex-shrink:0; width:44px; height:24px; border-radius:12px; background:#d2d2d7; transition:background .2s; }
+                .ft-knob { position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:left .2s; }
+                .ft-switch input:checked + .ft-track { background:#f59e0b; }
+                .ft-switch input:checked + .ft-track .ft-knob { left:22px; }
+                .ft-switch input:focus-visible + .ft-track { outline:2px solid #f59e0b; outline-offset:2px; }
+            </style>
+            <label class="ft-switch">
+                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $car?->is_featured ?? false))>
+                <span class="ft-track"><span class="ft-knob"></span></span>
+                <span>
+                    <span style="display:block;font-size:13px;font-weight:600;color:#1d1d1f;">Mobil Unggulan</span>
+                    <span style="display:block;font-size:11px;color:#6e6e73;">Tampilkan di halaman Beranda</span>
+                </span>
             </label>
         </div>
 

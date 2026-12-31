@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Brand;
 use App\Models\Car;
+use App\Models\Category;
+use App\Models\Inquiry;
 
 class HomeController extends Controller
 {
@@ -12,7 +15,7 @@ class HomeController extends Controller
         $featuredCars = Car::with(['brand', 'category', 'images'])
             ->where('is_featured', true)
             ->where('status', 'available')
-            ->latest()
+            ->latest('updated_at') // yang baru ditandai unggulan muncul paling depan
             ->take(6)
             ->get();
 
@@ -25,6 +28,14 @@ class HomeController extends Controller
                 ->get();
         }
 
-        return view('home.index', compact('featuredCars'));
+        // Angka statistik diambil dari data asli
+        $stats = [
+            'cars'       => Car::where('status', 'available')->count(),
+            'brands'     => Brand::whereHas('cars')->count(),
+            'categories' => Category::whereHas('cars')->count(),
+            'inquiries'  => Inquiry::count(),
+        ];
+
+        return view('home.index', compact('featuredCars', 'stats'));
     }
 }
